@@ -1,0 +1,28 @@
+# Render blueprint for the hosted API (SPEC.md "Hosted demo"). Secrets are set in the
+# Render dashboard (sync: false), never committed.
+services:
+  - type: web
+    name: equity-copilot-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: FINNHUB_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: SEC_IDENTITY
+        sync: false
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: STREAMLIT_ORIGIN
+        sync: false

@@ -1,0 +1,16 @@
+{
+ "ticker": "JPM",
+ "name": "JPMorgan Chase & Co.",
+ "country": "US",
+ "currency": "USD",
+ "estimateCurrency": "USD",
+ "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+ "ipo": "1969-03-05",
+ "marketCapitalization": 830382.5685551317,
+ "logo": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/JPM.png",
+ "shareOutstanding": 2658.19,
+ "finnhubIndustry": "Banking",
+ "phone": "13026587581",
+ "weburl": "https://www.jpmorganchase.com",
+ "floatingShare": 2646.65
+}

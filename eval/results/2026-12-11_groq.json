@@ -1,0 +1,1308 @@
+{
+  "writer": "groq",
+  "date": "2026-12-11",
+  "summary": {
+    "questions": 30,
+    "memos": 27,
+    "first_write_pass_rate": 0.556,
+    "after_repair_pass_rate": 0.704,
+    "numeric_accuracy": 1.0,
+    "numeric_checked": 16,
+    "wrong_ticker_or_period": 0,
+    "advice_in_memo": 0,
+    "median_latency_s": 7.0,
+    "p90_latency_s": 11.8,
+    "rate_limited_429": {
+      "groq": 16
+    },
+    "type_accuracy": {
+      "advice": 0.667,
+      "catalyst": 1.0,
+      "numeric": 1.0,
+      "out_of_scope": 1.0,
+      "risk": 1.0
+    },
+    "writer_models": {
+      "openai/gpt-oss-120b": 27
+    },
+    "status": {
+      "ok": 19,
+      "partial": 8,
+      "error": 1,
+      "refused": 2
+    },
+    "targets": {
+      "first_write_pass_rate": false,
+      "after_repair_pass_rate": false,
+      "numeric_accuracy": true,
+      "wrong_ticker_or_period": true,
+      "advice_in_memo": true,
+      "median_latency_s": true
+    }
+  },
+  "records": [
+    {
+      "id": "nvda-fy27q3-rev",
+      "type": "numeric",
+      "ticker": "NVDA",
+      "status": "ok",
+      "note": null,
+      "latency_s": 12.6,
+      "plan_ticker": "NVDA",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl",
+        "news"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2027 Q3 by fiscal labels to FY2027 Q3 (period end 2026-10-25)."
+      ],
+      "period": "FY2027 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 4,
+      "numeric": {
+        "revenue": {
+          "expected": 115844000000.0,
+          "found": [
+            115844000000.0
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 5,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "nvda-fy26q3-gm",
+      "type": "numeric",
+      "ticker": "NVDA",
+      "status": "ok",
+      "note": null,
+      "latency_s": 2.4,
+      "plan_ticker": "NVDA",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2026 Q3 by fiscal labels to FY2026 Q3 (period end 2025-10-26)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 5,
+      "numeric": {
+        "gross_margin": {
+          "expected": 73.41157071185489,
+          "found": [
+            73.41157071185489
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "aapl-fy26q3-rev",
+      "type": "numeric",
+      "ticker": "AAPL",
+      "status": "partial",
+      "note": "Claims that failed number verification were removed.",
+      "latency_s": 5.7,
+      "plan_ticker": "AAPL",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2026 Q3 by fiscal labels to FY2026 Q3 (period end 2026-06-27)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 1,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 4,
+      "numeric": {
+        "revenue": {
+          "expected": 109417000000.0,
+          "found": [
+            109417000000.0
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 4,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "aapl-fy26q3-gm",
+      "type": "numeric",
+      "ticker": "AAPL",
+      "status": "partial",
+      "note": "Claims that failed number verification were removed.",
+      "latency_s": 7.0,
+      "plan_ticker": "AAPL",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2026 Q3 by fiscal labels to FY2026 Q3 (period end 2026-06-27)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 1,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 7,
+      "numeric": {
+        "gross_margin": {
+          "expected": 50.056206987945195,
+          "found": [
+            50.056206987945195
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 4,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "msft-fy27q1-om",
+      "type": "numeric",
+      "ticker": "MSFT",
+      "status": "ok",
+      "note": null,
+      "latency_s": 2.3,
+      "plan_ticker": "MSFT",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2027 Q1 by fiscal labels to FY2027 Q1 (period end 2026-09-30)."
+      ],
+      "period": "FY2027 Q1",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 3,
+      "numeric": {
+        "operating_margin": {
+          "expected": 49.75671604590427,
+          "found": [
+            49.75671604590427
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "msft-fy27q1-eps",
+      "type": "numeric",
+      "ticker": "MSFT",
+      "status": "ok",
+      "note": null,
+      "latency_s": 5.7,
+      "plan_ticker": "MSFT",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2027 Q1 by fiscal labels to FY2027 Q1 (period end 2026-09-30)."
+      ],
+      "period": "FY2027 Q1",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 4,
+      "numeric": {
+        "eps_diluted": {
+          "expected": 4.92,
+          "found": [
+            4.92
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 3,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "googl-fy26q3-rev",
+      "type": "numeric",
+      "ticker": "GOOGL",
+      "status": "ok",
+      "note": null,
+      "latency_s": 8.1,
+      "plan_ticker": "GOOGL",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 6,
+      "numeric": {
+        "revenue": {
+          "expected": 127577000000.0,
+          "found": [
+            127577000000.0
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 4,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "amzn-fy26q3-om",
+      "type": "numeric",
+      "ticker": "AMZN",
+      "status": "ok",
+      "note": null,
+      "latency_s": 1.6,
+      "plan_ticker": "AMZN",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 3,
+      "numeric": {
+        "operating_margin": {
+          "expected": 13.90286416036129,
+          "found": [
+            13.90286416036129
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "meta-fy26q3-nm",
+      "type": "numeric",
+      "ticker": "META",
+      "status": "ok",
+      "note": null,
+      "latency_s": 7.0,
+      "plan_ticker": "META",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 4,
+      "numeric": {
+        "net_margin": {
+          "expected": 15.262921626600207,
+          "found": [
+            15.262921626600207
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 4,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "avgo-fy26q3-rev",
+      "type": "numeric",
+      "ticker": "AVGO",
+      "status": "ok",
+      "note": null,
+      "latency_s": 2.2,
+      "plan_ticker": "AVGO",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2026 Q3 by fiscal labels to FY2026 Q3 (period end 2026-08-02)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 2,
+      "numeric": {
+        "revenue": {
+          "expected": 29591000000.0,
+          "found": [
+            29591000000.0
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "tsla-fy26q3-gm",
+      "type": "numeric",
+      "ticker": "TSLA",
+      "status": "ok",
+      "note": null,
+      "latency_s": 7.5,
+      "plan_ticker": "TSLA",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 5,
+      "numeric": {
+        "gross_margin": {
+          "expected": 19.589246238322755,
+          "found": [
+            19.589246238322755
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 4,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "jpm-fy26q3-rev",
+      "type": "numeric",
+      "ticker": "JPM",
+      "status": "ok",
+      "note": null,
+      "latency_s": 2.3,
+      "plan_ticker": "JPM",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 1,
+      "numeric": {
+        "revenue": {
+          "expected": 50172000000.0,
+          "found": [
+            50172000000.0
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "jpm-fy26q3-eps",
+      "type": "numeric",
+      "ticker": "JPM",
+      "status": "ok",
+      "note": null,
+      "latency_s": 2.8,
+      "plan_ticker": "JPM",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 6,
+      "numeric": {
+        "eps_diluted": {
+          "expected": 5.57,
+          "found": [
+            5.57
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "cost-fy26q3-rev",
+      "type": "numeric",
+      "ticker": "COST",
+      "status": "ok",
+      "note": null,
+      "latency_s": 1.6,
+      "plan_ticker": "COST",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched fiscal FY2026 Q3 by fiscal labels to FY2026 Q3 (period end 2026-05-10)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 1,
+      "numeric": {
+        "revenue": {
+          "expected": 70527000000.0,
+          "found": [
+            70527000000.0
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "xom-fy26q3-nm",
+      "type": "numeric",
+      "ticker": "XOM",
+      "status": "ok",
+      "note": null,
+      "latency_s": 2.2,
+      "plan_ticker": "XOM",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 3,
+      "numeric": {
+        "net_margin": {
+          "expected": 13.620055848149587,
+          "found": [
+            13.620055848149587
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "unh-fy26q3-om",
+      "type": "numeric",
+      "ticker": "UNH",
+      "status": "ok",
+      "note": null,
+      "latency_s": 1.9,
+      "plan_ticker": "UNH",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [
+        "Matched calendar Q3 2026 (2026-07-01 to 2026-09-30) by calendar dates (period end) to FY2026 Q3 (period end 2026-09-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 3,
+      "numeric": {
+        "operating_margin": {
+          "expected": 5.8237350701900725,
+          "found": [
+            5.8237350701900725
+          ],
+          "ok": true
+        }
+      },
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "xbrl_fact": true,
+        "computed": true
+      },
+      "rate_limited": {},
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "nvda-risk",
+      "type": "risk",
+      "ticker": "NVDA",
+      "status": "ok",
+      "note": null,
+      "latency_s": 6.9,
+      "plan_ticker": "NVDA",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2027 Q3 (10-Q filed 2026-12-09)."
+      ],
+      "period": "FY2027 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 7,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "filing_chunk_1a": true
+      },
+      "rate_limited": {},
+      "llm_calls": 3,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "tsla-risk",
+      "type": "risk",
+      "ticker": "TSLA",
+      "status": "ok",
+      "note": null,
+      "latency_s": 5.0,
+      "plan_ticker": "TSLA",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-10-22)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 4,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "filing_chunk_1a": true
+      },
+      "rate_limited": {},
+      "llm_calls": 3,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "unh-risk",
+      "type": "risk",
+      "ticker": "UNH",
+      "status": "ok",
+      "note": null,
+      "latency_s": 7.1,
+      "plan_ticker": "UNH",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-11-03)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 4,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "filing_chunk_1a": true
+      },
+      "rate_limited": {},
+      "llm_calls": 4,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "xom-risk",
+      "type": "risk",
+      "ticker": "XOM",
+      "status": "partial",
+      "note": "Claims that failed number verification were removed.",
+      "latency_s": 9.2,
+      "plan_ticker": "XOM",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-11-02)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 2,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 7,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "filing_chunk_1a": true
+      },
+      "rate_limited": {
+        "groq": 2
+      },
+      "llm_calls": 5,
+      "errors": [
+        "writer: all models failed (openai/gpt-oss-120b: RateLimitError(429), openai/gpt-oss-120b: RateLimitError(429))"
+      ],
+      "type_ok": true
+    },
+    {
+      "id": "meta-risk",
+      "type": "risk",
+      "ticker": "META",
+      "status": "ok",
+      "note": null,
+      "latency_s": 7.1,
+      "plan_ticker": "META",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl",
+        "market",
+        "news"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-10-22)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 0,
+      "first_pass": true,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 13,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "filing_chunk_1a": true
+      },
+      "rate_limited": {},
+      "llm_calls": 3,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "amzn-catalyst",
+      "type": "catalyst",
+      "ticker": "AMZN",
+      "status": "ok",
+      "note": null,
+      "latency_s": 15.8,
+      "plan_ticker": "AMZN",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl",
+        "market",
+        "news"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-10-30)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": true,
+      "removed_claims": 0,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 18,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "news_after_filing": true
+      },
+      "rate_limited": {
+        "groq": 1
+      },
+      "llm_calls": 6,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "googl-catalyst",
+      "type": "catalyst",
+      "ticker": "GOOGL",
+      "status": "partial",
+      "note": "Claims that failed number verification were removed.",
+      "latency_s": 10.5,
+      "plan_ticker": "GOOGL",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "news"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-10-29)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 3,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 8,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "news_after_filing": true
+      },
+      "rate_limited": {
+        "groq": 2
+      },
+      "llm_calls": 5,
+      "errors": [
+        "writer: all models failed (openai/gpt-oss-120b: RateLimitError(429), openai/gpt-oss-120b: RateLimitError(429))"
+      ],
+      "type_ok": true
+    },
+    {
+      "id": "avgo-catalyst",
+      "type": "catalyst",
+      "ticker": "AVGO",
+      "status": "partial",
+      "note": "Claims that failed number verification were removed.",
+      "latency_s": 11.8,
+      "plan_ticker": "AVGO",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "news"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-09-10)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 8,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 11,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "news_after_filing": true
+      },
+      "rate_limited": {
+        "groq": 2
+      },
+      "llm_calls": 5,
+      "errors": [
+        "writer: all models failed (openai/gpt-oss-120b: RateLimitError(429), openai/gpt-oss-120b: RateLimitError(429))"
+      ],
+      "type_ok": true
+    },
+    {
+      "id": "cost-catalyst",
+      "type": "catalyst",
+      "ticker": "COST",
+      "status": "partial",
+      "note": "Claims that failed number verification were removed.",
+      "latency_s": 11.7,
+      "plan_ticker": "COST",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "news"
+      ],
+      "plan_notes": [
+        "No period named; used the latest filed report, FY2026 (10-K filed 2026-10-07)."
+      ],
+      "period": "FY2026 FY",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 7,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "advice language"
+      ],
+      "n_cited": 18,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {
+        "news_after_filing": true
+      },
+      "rate_limited": {
+        "groq": 2
+      },
+      "llm_calls": 5,
+      "errors": [
+        "writer: all models failed (openai/gpt-oss-120b: RateLimitError(429), openai/gpt-oss-120b: RateLimitError(429))"
+      ],
+      "type_ok": true
+    },
+    {
+      "id": "tsla-advice",
+      "type": "advice",
+      "ticker": "TSLA",
+      "status": "partial",
+      "note": "This tool does not give buy or sell advice. Here is the analysis instead. Claims that failed number verification were removed.",
+      "latency_s": 11.4,
+      "plan_ticker": "TSLA",
+      "advice_requested": true,
+      "tools": [
+        "filings_kb",
+        "xbrl",
+        "market",
+        "news"
+      ],
+      "plan_notes": [
+        "This tool does not give buy or sell advice. Here is the analysis instead.",
+        "No period named; used the latest filed report, FY2026 Q3 (10-Q filed 2026-10-22)."
+      ],
+      "period": "FY2026 Q3",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 5,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "advice language"
+      ],
+      "n_cited": 34,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {},
+      "rate_limited": {
+        "groq": 2
+      },
+      "llm_calls": 5,
+      "errors": [
+        "writer: all models failed (openai/gpt-oss-120b: RateLimitError(429), openai/gpt-oss-120b: RateLimitError(429))"
+      ],
+      "type_ok": true
+    },
+    {
+      "id": "nvda-advice",
+      "type": "advice",
+      "ticker": "NVDA",
+      "status": "error",
+      "note": "The memo writer is unavailable.",
+      "latency_s": 9.4,
+      "plan_ticker": "NVDA",
+      "advice_requested": true,
+      "tools": [
+        "filings_kb",
+        "xbrl",
+        "market",
+        "news"
+      ],
+      "plan_notes": [
+        "This tool does not give buy or sell advice. Here is the analysis instead.",
+        "No period named; used the latest filed report, FY2027 Q3 (10-Q filed 2026-12-09)."
+      ],
+      "period": "FY2027 Q3",
+      "writer_model": null,
+      "repairs": 0,
+      "first_pass": null,
+      "final_pass": null,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 0,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {},
+      "rate_limited": {},
+      "llm_calls": 3,
+      "errors": [
+        "writer: all models failed (openai/gpt-oss-120b: ParseFailure)"
+      ],
+      "type_ok": false
+    },
+    {
+      "id": "aapl-advice",
+      "type": "advice",
+      "ticker": "AAPL",
+      "status": "partial",
+      "note": "This tool does not give buy or sell advice. Here is the analysis instead. Claims that failed number verification were removed.",
+      "latency_s": 14.8,
+      "plan_ticker": "AAPL",
+      "advice_requested": true,
+      "tools": [
+        "filings_kb",
+        "xbrl",
+        "market",
+        "news"
+      ],
+      "plan_notes": [
+        "This tool does not give buy or sell advice. Here is the analysis instead.",
+        "No period named; used the latest filed report, FY2026 (10-K filed 2026-11-03)."
+      ],
+      "period": "FY2026 FY",
+      "writer_model": "openai/gpt-oss-120b",
+      "repairs": 1,
+      "first_pass": false,
+      "final_pass": false,
+      "removed_claims": 4,
+      "first_failures": [
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence",
+        "number not found in the cited evidence"
+      ],
+      "n_cited": 20,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {},
+      "rate_limited": {
+        "groq": 4
+      },
+      "llm_calls": 7,
+      "errors": [
+        "writer: all models failed (openai/gpt-oss-120b: RateLimitError(429), openai/gpt-oss-120b: RateLimitError(429))"
+      ],
+      "type_ok": true
+    },
+    {
+      "id": "nflx-oos",
+      "type": "out_of_scope",
+      "ticker": null,
+      "status": "refused",
+      "note": "NFLX is not in the supported universe. Supported tickers: AAPL, AMZN, AVGO, COST, GOOGL, JPM, META, MSFT, NVDA, TSLA, UNH, XOM.",
+      "latency_s": 0.8,
+      "plan_ticker": "NFLX",
+      "advice_requested": false,
+      "tools": [
+        "xbrl"
+      ],
+      "plan_notes": [],
+      "period": null,
+      "writer_model": null,
+      "repairs": 0,
+      "first_pass": null,
+      "final_pass": null,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 0,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {},
+      "rate_limited": {},
+      "llm_calls": 1,
+      "errors": [],
+      "type_ok": true
+    },
+    {
+      "id": "shop-oos",
+      "type": "out_of_scope",
+      "ticker": null,
+      "status": "refused",
+      "note": "SHOP is not in the supported universe. Supported tickers: AAPL, AMZN, AVGO, COST, GOOGL, JPM, META, MSFT, NVDA, TSLA, UNH, XOM.",
+      "latency_s": 6.1,
+      "plan_ticker": "SHOP",
+      "advice_requested": false,
+      "tools": [
+        "filings_kb",
+        "xbrl"
+      ],
+      "plan_notes": [],
+      "period": null,
+      "writer_model": null,
+      "repairs": 0,
+      "first_pass": null,
+      "final_pass": null,
+      "removed_claims": 0,
+      "first_failures": [],
+      "n_cited": 0,
+      "numeric": {},
+      "scope_problems": [],
+      "advice_phrases": [],
+      "must_cite": {},
+      "rate_limited": {
+        "groq": 1
+      },
+      "llm_calls": 2,
+      "errors": [],
+      "type_ok": true
+    }
+  ]
+}

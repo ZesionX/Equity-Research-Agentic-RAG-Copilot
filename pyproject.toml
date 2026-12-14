@@ -1,0 +1,29 @@
+[project]
+name = "equity-copilot"
+version = "0.1.0"
+description = "Equity research copilot: evidence-cited decision memos from SEC filings and market data"
+requires-python = ">=3.11,<3.12"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv", "data", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S102", "S307"]  # S102/S307: no exec/eval (hard rule 3)
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/smoke/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "integration: needs network and API keys; run on demand with -m integration",
+    "builds_llm_clients: may construct (never invoke) real LLM clients offline",
+]
+addopts = "-m 'not integration'"
+filterwarnings = [
+    # tests/test_qdrant_filter.py uses in-memory Qdrant, where payload indexes are no-ops
+    "ignore:Payload indexes have no effect in the local Qdrant:UserWarning",
+]

@@ -1,0 +1,27 @@
+# config/metrics.yaml
+# Metric name -> XBRL concepts, tried in order; the first with a value for the period wins.
+standard:
+  revenue: [us-gaap:Revenues, us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, us-gaap:SalesRevenueNet]
+  cost_of_revenue: [us-gaap:CostOfRevenue, us-gaap:CostOfGoodsAndServicesSold]
+  gross_profit: [us-gaap:GrossProfit]
+  operating_income: [us-gaap:OperatingIncomeLoss]
+  net_income: [us-gaap:NetIncomeLoss, us-gaap:ProfitLoss]  # AVGO tags ProfitLoss from FY2025
+  eps_diluted: [us-gaap:EarningsPerShareDiluted]
+  operating_cash_flow: [us-gaap:NetCashProvidedByUsedInOperatingActivities]
+  capex: [us-gaap:PaymentsToAcquirePropertyPlantAndEquipment, us-gaap:PaymentsToAcquireProductiveAssets]
+  cash: [us-gaap:CashAndCashEquivalentsAtCarryingValue]
+  short_term_investments: [us-gaap:MarketableSecuritiesCurrent, us-gaap:ShortTermInvestments, us-gaap:DebtSecuritiesCurrent]
+  total_debt: [us-gaap:LongTermDebt, us-gaap:LongTermDebtNoncurrent, us-gaap:LongTermDebtAndCapitalLeaseObligations]
+  # Dual-class filers (GOOGL, META) tag the cover share count per class, which company facts drop.
+  shares_outstanding: [dei:EntityCommonStockSharesOutstanding, us-gaap:CommonStockSharesOutstanding]
+
+# Profiles change or switch off metrics for companies that file with other concepts.
+# Verify JPM's exact concept names in the M1 smoke test before relying on these.
+profiles:
+  bank:
+    overrides:
+      revenue: [us-gaap:RevenuesNetOfInterestExpense, us-gaap:Revenues]
+    extra_facts:            # returned as evidence for context; not in MetricName
+      net_interest_income: [us-gaap:InterestIncomeExpenseNet]
+      noninterest_income: [us-gaap:NoninterestIncome]
+    not_meaningful: [gross_margin, operating_margin, fcf_ttm, fcf_yield, net_cash]

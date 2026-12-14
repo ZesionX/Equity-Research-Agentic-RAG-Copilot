@@ -1,0 +1,1 @@
+A dual-store Agentic RAG copilot separating SEC XBRL financial facts (SQLite) from hybrid-searched filing narratives (Qdrant + FlashRank), orchestrating parallel LangGraph tool fan-out, deterministic Python math, and a numeric verifier to ground every claim in cited evidence.

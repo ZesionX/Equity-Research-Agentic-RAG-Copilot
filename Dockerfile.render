@@ -1,0 +1,34 @@
+# API image for the hosted demo (Render free web service, SPEC.md "Hosted demo").
+# Unlike Dockerfile.api it needs no ./data volume: facts.db comes from the committed snapshot
+# deploy/facts.db, and the ONNX models (FastEmbed dense + BM25, FlashRank) are downloaded at
+# build time so a cold start does not fetch them. Render's disk is wiped on restart, so
+# audit.db starts empty each time (accepted in the SPEC). Qdrant is Qdrant Cloud (QDRANT_URL).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    # one ONNX thread each: the free tier has 0.1 CPU and 512 MB
+    OMP_NUM_THREADS=1 \
+    # at 0.1 CPU three FlashRank passes take ~40 s and filings_kb hits its 15 s timeout:
+    # keep Qdrant's hybrid RRF order instead (the grader LLM still filters relevance)
+    RERANK=false
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN grep -vE '^(streamlit|pytest|ruff)==' requirements.txt > requirements.api.txt \
+    && pip install -r requirements.api.txt
+
+COPY app ./app
+COPY config ./config
+COPY scripts ./scripts
+COPY deploy/facts.db ./data/facts.db
+
+# Bake the retrieval models into data/cache/models (the Settings default CACHE_DIR).
+RUN python -c "from app.tools import filings_kb as k; k._embedder(); k._ranker()"
+
+EXPOSE 8000
+# Render sets $PORT; one worker keeps memory under the 512 MB limit.
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

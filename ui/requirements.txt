@@ -1,0 +1,5 @@
+# Streamlit UI only (Dockerfile.ui, Streamlit Community Cloud). Versions match requirements.txt.
+streamlit==1.68.0
+httpx==0.29.0
+python-dotenv==1.2.4
+tzdata==2026.6

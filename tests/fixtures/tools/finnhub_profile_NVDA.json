@@ -1,0 +1,16 @@
+{
+ "ticker": "NVDA",
+ "name": "NVIDIA Corporation",
+ "country": "US",
+ "currency": "USD",
+ "estimateCurrency": "USD",
+ "exchange": "NASDAQ NMS - GLOBAL MARKET",
+ "ipo": "1999-01-22",
+ "marketCapitalization": 3200962.015044273,
+ "logo": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/942959144056.png",
+ "shareOutstanding": 24100,
+ "finnhubIndustry": "Semiconductors",
+ "phone": "13026365401",
+ "weburl": "https://www.nvidia.com",
+ "floatingShare": 23131.77
+}

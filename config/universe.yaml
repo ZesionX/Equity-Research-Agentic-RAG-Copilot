@@ -1,0 +1,16 @@
+# config/universe.yaml  (profile defaults to standard)
+# names: how news refers to the company (case-insensitive, whole words); the news tool ranks
+# items that name the company (or its ticker, case-sensitive) above market-wide stories.
+tickers:
+  - {ticker: AAPL, names: [Apple]}
+  - {ticker: MSFT, names: [Microsoft]}
+  - {ticker: NVDA, names: [Nvidia]}
+  - {ticker: GOOGL, names: [Alphabet, Google]}
+  - {ticker: AMZN, names: [Amazon]}
+  - {ticker: META, names: [Meta, Meta Platforms, Facebook]}
+  - {ticker: AVGO, names: [Broadcom]}
+  - {ticker: TSLA, names: [Tesla]}
+  - {ticker: JPM, profile: bank, names: [JPMorgan, JPMorganChase, JPMorgan Chase]}
+  - {ticker: XOM, names: [Exxon, ExxonMobil, Exxon Mobil]}
+  - {ticker: UNH, names: [UnitedHealth, UnitedHealthcare]}
+  - {ticker: COST, names: [Costco]}
